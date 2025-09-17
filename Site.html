@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Números Primos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Verificador de Números Primos</h1>
+    <p>Digite um número para verificar se é primo:</p>
+    <input type="number" id="numero" placeholder="Digite um número">
+    <button onclick="verificarPrimo()">Verificar</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function ehPrimo(n) {
+            if (n <= 1) return false;
+            let i = 2;
+            while (i <= n / 2) {
+                if (n % i === 0) return false;
+                i++;
+            }
+            return true;
+        }
+
+        function verificarPrimo() {
+            const numero = parseInt(document.getElementById('numero').value);
+            const resultado = document.getElementById('resultado');
+
+            if (isNaN(numero)) {
+                resultado.textContent = "Por favor, digite um número válido!";
+                return;
+            }
+
+            if (ehPrimo(numero)) {
+                resultado.textContent = `${numero} é um número primo!`;
+            } else {
+                resultado.textContent = `${numero} não é um número primo.`;
+            }
+        }
+    </script>
+</body>
+</html>
