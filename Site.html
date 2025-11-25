@@ -3,57 +3,398 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verificador de Números Primos</title>
+    <title>Calculadora de Algoritmos</title>
+    
     <style>
+        /* Variáveis de cores */
+        :root {
+            --cor-base: #e0e5ec;
+            --cor-sombra-clara: #ffffff;
+            --cor-sombra-escura: #a3b1c6;
+            --cor-texto-titulo: #007bff;
+            --cor-texto-principal: #333;
+            --cor-sucesso: #28a745;
+            --cor-erro: #dc3545;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-base);
+            color: var(--cor-texto-principal);
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
             padding: 20px;
-            background-color: #f0f0f0;
+            border-radius: 15px;
+            /* Neumorfismo para o cabeçalho */
+            box-shadow: 6px 6px 12px var(--cor-sombra-escura), 
+                        -6px -6px 12px var(--cor-sombra-clara);
         }
-        input, button {
+
+        h1 {
+            color: var(--cor-texto-titulo);
+            font-weight: 700;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .algorithm-card {
+            background-color: var(--cor-base);
+            padding: 25px;
+            border-radius: 15px;
+            min-height: 250px;
+            /* Neumorfismo para os cards */
+            box-shadow: 6px 6px 12px var(--cor-sombra-escura), 
+                        -6px -6px 12px var(--cor-sombra-clara);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .algorithm-card:hover {
+            box-shadow: 8px 8px 16px var(--cor-sombra-escura), 
+                        -8px -8px 16px var(--cor-sombra-clara);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--cor-texto-titulo);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: var(--cor-texto-titulo);
+        }
+
+        /* Estilo para Inputs e Botões */
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--cor-base);
+            /* Sombra interna para dar efeito de "pressionado" */
+            box-shadow: inset 2px 2px 5px var(--cor-sombra-escura), 
+                        inset -5px -5px 10px var(--cor-sombra-clara);
+            transition: all 0.2s ease-in-out;
+            color: var(--cor-texto-principal);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            box-shadow: inset 1px 1px 2px var(--cor-sombra-escura), 
+                        inset -1px -1px 2px var(--cor-sombra-clara);
+        }
+
+        button {
+            width: 100%;
             padding: 10px;
-            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--cor-texto-titulo);
+            /* Botão com efeito 3D */
+            box-shadow: 3px 3px 6px var(--cor-sombra-escura), 
+                        -3px -3px 6px var(--cor-sombra-clara);
+            transition: all 0.15s ease-in-out;
         }
-        #resultado {
+
+        button:active {
+            /* Efeito de clique */
+            box-shadow: inset 2px 2px 5px var(--cor-sombra-escura), 
+                        inset -2px -2px 5px var(--cor-sombra-clara);
+            transform: scale(0.98);
+        }
+
+        .btn-success { background-color: var(--cor-sucesso); }
+        .btn-success:active { background-color: #228b3d; }
+        .btn-danger { background-color: var(--cor-erro); }
+        .btn-danger:active { background-color: #b02a37; }
+        .btn-warning { background-color: #ffc107; color: var(--cor-texto-principal);}
+        .btn-warning:active { background-color: #d6a107; }
+
+        /* Estilo para o Resultado */
+        .result {
             margin-top: 20px;
-            font-weight: bold;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--cor-base);
+            /* Sombra suave e borda */
+            box-shadow: inset 2px 2px 5px var(--cor-sombra-escura), 
+                        inset -2px -2px 5px var(--cor-sombra-clara);
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--cor-texto-principal);
+        }
+        .result strong {
+            color: #004a99;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            header {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>Verificador de Números Primos</h1>
-    <p>Digite um número para verificar se é primo:</p>
-    <input type="number" id="numero" placeholder="Digite um número">
-    <button onclick="verificarPrimo()">Verificar</button>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Algoritmos</h1>
+            <p></p>
+        </header>
 
-    <div id="resultado"></div>
+        <div class="grid-layout">
+            
+            <div class="algorithm-card">
+                <h2 style="color: var(--cor-sucesso);">1. 🎯 Número Primo</h2>
+                <label for="primo-n">Número (N):</label>
+                <input type="number" id="primo-n" value="17" min="1">
+                <button onclick="testarPrimo()" class="btn-success">Verificar Primo</button>
+                <div id="res-primo" class="result">Resultado:</div>
+            </div>
 
+            <div class="algorithm-card">
+                <h2 style="color: var(--cor-erro);">2. 📏 MDC (A, B)</h2>
+                <label for="mdc-a">A:</label>
+                <input type="number" id="mdc-a" value="48" min="0">
+                <label for="mdc-b">B:</label>
+                <input type="number" id="mdc-b" value="18" min="0">
+                <button onclick="testarMDC()" class="btn-danger">Calcular MDC</button>
+                <div id="res-mdc" class="result">Resultado:</div>
+            </div>
+
+            <div class="algorithm-card">
+                <h2 style="color: #ffc107;">3. 🔢 Contagem [Início, Fim]</h2>
+                <label for="contar-inicio">Início:</label>
+                <input type="number" id="contar-inicio" value="2">
+                <label for="contar-n">Fim (N):</label>
+                <input type="number" id="contar-n" value="10">
+                <button onclick="testarContagem()" class="btn-warning">Contar Intervalo</button>
+                <div id="res-contar" class="result">Resultado:</div>
+            </div>
+
+            <div class="algorithm-card">
+                <h2 style="color: #17a2b8;">4. 🔄 Ordenar (X, Y, Z)</h2>
+                <label for="sort-x">X:</label>
+                <input type="number" id="sort-x" value="10">
+                <label for="sort-y">Y:</label>
+                <input type="number" id="sort-y" value="3">
+                <label for="sort-z">Z:</label>
+                <input type="number" id="sort-z" value="7">
+                <button onclick="testarOrdenacao()">Ordenar</button>
+                <div id="res-ordenar" class="result">Resultado:</div>
+            </div>
+
+            <div class="algorithm-card">
+                <h2 style="color: var(--cor-texto-titulo);">5. ✨ Fibonacci</h2>
+                <label for="fib-termos">Termos:</label>
+                <input type="number" id="fib-termos" value="10" min="2">
+                <button onclick="testarFibonacci()">Gerar Sequência</button>
+                <div id="res-fib" class="result">Resultado:</div>
+            </div>
+
+            <div class="algorithm-card">
+                <h2 style="color: #6c757d;">6. ➕ Somatório (somar)</h2>
+                <label for="somar-n">Somar até (N):</label>
+                <input type="number" id="somar-n" value="5" min="1">
+                <button onclick="testarSomatorio()" style="background-color: #6c757d;">Calcular Somatório</button>
+                <div id="res-somar" class="result">Resultado:</div>
+            </div>
+        </div>
+    </div>
+    
     <script>
+        // Função auxiliar robusta para ler e converter inputs
+        function getInputValue(id) {
+            const value = document.getElementById(id).value.trim();
+            // Retorna NaN se estiver vazio ou não for um número válido
+            if (value === "" || isNaN(value)) {
+                return NaN; 
+            }
+            return parseInt(value, 10);
+        }
+
+        // ------------------ Funções dos Algoritmos ------------------
+
+        // 1. Verificador de Número Primo (ehPrimo)
         function ehPrimo(n) {
             if (n <= 1) return false;
             let i = 2;
-            while (i <= n / 2) {
+            while (i <= n / 2) { 
                 if (n % i === 0) return false;
                 i++;
             }
             return true;
         }
 
-        function verificarPrimo() {
-            const numero = parseInt(document.getElementById('numero').value);
-            const resultado = document.getElementById('resultado');
+        // 2. Máximo Divisor Comum (mdc)
+        function mdc(a, b) {
+            a = Math.abs(a);
+            b = Math.abs(b);
+            while (b !== 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        }
 
-            if (isNaN(numero)) {
-                resultado.textContent = "Por favor, digite um número válido!";
+        // 3. Contagem em um Intervalo (contar)
+        function contar(inicio, N) {
+            if (inicio > N) return 0;
+            let contador = 0;
+            let i = inicio;
+            while (i <= N) {
+                contador++;
+                i++;
+            }
+            return contador;
+        }
+        
+        // 6. Somatório (somar)
+        function somar(N) {
+            if (N < 1) return 0;
+            let soma = 0;
+            let i = 1;
+            while (i <= N) {
+                soma += i;
+                i++;
+            }
+            return soma;
+        }
+
+        // ------------------ Funções de Teste e Exibição (Chamadas pelo botão) ------------------
+
+        function testarPrimo() {
+            const n = getInputValue('primo-n');
+            const resElement = document.getElementById('res-primo');
+            
+            if (isNaN(n)) {
+                resElement.innerHTML = "<strong>Erro:</strong> Insira um número inteiro válido.";
                 return;
             }
 
-            if (ehPrimo(numero)) {
-                resultado.textContent = `${numero} é um número primo!`;
-            } else {
-                resultado.textContent = `${numero} não é um número primo.`;
-            }
+            const resultado = ehPrimo(n);
+            const status = resultado ? "É PRIMO" : "NÃO É PRIMO";
+            resElement.innerHTML = `O número **${n}** ${status}.`;
         }
+
+        function testarMDC() {
+            const a = getInputValue('mdc-a');
+            const b = getInputValue('mdc-b');
+            const resElement = document.getElementById('res-mdc');
+
+            if (isNaN(a) || isNaN(b)) {
+                resElement.innerHTML = "<strong>Erro:</strong> Insira dois números inteiros válidos.";
+                return;
+            }
+
+            const resultado = mdc(a, b);
+            resElement.innerHTML = `O MDC de **${a}** e **${b}** é **${resultado}**.`;
+        }
+
+        function testarContagem() {
+            const inicio = getInputValue('contar-inicio');
+            const n = getInputValue('contar-n');
+            const resElement = document.getElementById('res-contar');
+
+            if (isNaN(inicio) || isNaN(n)) {
+                resElement.innerHTML = "<strong>Erro:</strong> Insira valores inteiros válidos.";
+                return;
+            }
+
+            const resultado = contar(inicio, n);
+            resElement.innerHTML = `No intervalo [${inicio}, ${n}], há **${resultado}** números.`;
+        }
+
+        function testarOrdenacao() {
+            let x = getInputValue('sort-x');
+            let y = getInputValue('sort-y');
+            let z = getInputValue('sort-z');
+            const resElement = document.getElementById('res-ordenar');
+            
+            if (isNaN(x) || isNaN(y) || isNaN(z)) {
+                resElement.innerHTML = "<strong>Erro:</strong> Insira três números inteiros válidos.";
+                return;
+            }
+            
+            // Lógica de ordenação (mantida do anexo)
+            if (x > y) { let tmp = x; x = y; y = tmp; }
+            if (y > z) { let tmp = y; y = z; z = tmp; }
+            if (x > y) { let tmp = x; x = y; y = tmp; }
+
+            const initialX = getInputValue('sort-x');
+            const initialY = getInputValue('sort-y');
+            const initialZ = getInputValue('sort-z');
+            
+            resElement.innerHTML = `Inicial: (${initialX}, ${initialY}, ${initialZ}). <br> Ordenado: **${x}, ${y}, ${z}**.`;
+        }
+
+        function testarFibonacci() {
+            const termos = getInputValue('fib-termos');
+            const resElement = document.getElementById('res-fib');
+
+            if (isNaN(termos) || termos < 2) {
+                resElement.innerHTML = "<strong>Erro:</strong> Insira um número de termos válido (mínimo 2).";
+                return;
+            }
+            
+            let a = 0, b = 1;
+            let resultado_fib = "0, 1";
+            let i = 2;
+            
+            while (i < termos) {
+                let c = a + b;
+                resultado_fib += ", " + c;
+                a = b;
+                b = c;
+                i++;
+            }
+
+            resElement.innerHTML = `Sequência (${termos} termos): <br> **${resultado_fib}**`;
+        }
+
+        function testarSomatorio() {
+            const n = getInputValue('somar-n');
+            const resElement = document.getElementById('res-somar');
+
+            if (isNaN(n) || n < 1) {
+                resElement.innerHTML = "<strong>Erro:</strong> Insira um número N válido (mínimo 1).";
+                return;
+            }
+
+            const resultado = somar(n);
+            resElement.innerHTML = `O somatório de 1 até **${n}** é **${resultado}**.`;
+        }
+
+        // Executa os testes iniciais ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            testarPrimo();
+            testarMDC();
+            testarContagem();
+            testarOrdenacao();
+            testarFibonacci();
+            testarSomatorio();
+        });
     </script>
 </body>
 </html>
